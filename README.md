@@ -5,7 +5,7 @@ Prototipo público estático (Astro) para la automotora **Valentino Dolusan**: s
 ## Desarrollo local
 
 ```bash
-cd /home/felipe-barraza/projects/web_automotora
+cd /home/felipe-barraza/projects/web_valentino_automotora
 npm install
 npm run dev
 ```
@@ -20,6 +20,15 @@ npm run preview
 ```
 
 La salida queda en `dist/`.
+
+Para publicar en la raíz de Cloudflare Pages (sin el subdirectorio de GitHub Pages):
+
+```bash
+npm run build:cloudflare
+npx wrangler pages deploy dist --project-name valentino-automotora --branch master
+```
+
+Sitio temporal: https://valentino-automotora.pages.dev
 
 ## GitHub Pages
 

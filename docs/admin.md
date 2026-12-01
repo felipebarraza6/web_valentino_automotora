@@ -43,6 +43,14 @@ El cliente **no necesita cuenta de GitHub**: recibe un correo, inicia sesión co
 3. GitHub Actions ejecuta `.github/workflows/deploy.yml`.
 4. GitHub Pages publica la nueva versión (puede tardar uno o dos minutos).
 
+### Publicación temporal en Cloudflare
+
+Mientras la cuenta de GitHub tenga el problema de facturación, el sitio está publicado en:
+
+- https://valentino-automotora.pages.dev
+
+Ese deploy se hizo de forma manual desde la carpeta `dist`. Los cambios que se guarden en Pages CMS **no se publican solos** ahí: quedan en GitHub, pero Cloudflare no reconstruye hasta que se conecte el repositorio o se vuelva a subir el build. Cuando GitHub Actions vuelva a funcionar, GitHub Pages retomará la publicación automática.
+
 ## Recomendaciones
 
 - Cambiar el **slug** de un auto cambia su URL. Si el auto ya fue compartido, conviene mantener el slug.
