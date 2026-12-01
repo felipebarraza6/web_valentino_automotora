@@ -36,6 +36,10 @@ URL esperada: `https://felipebarraza6.github.io/web_valentino_automotora/`
 
 ## Notas
 
-- El chat es **simulación local** (keywords + inventario JSON), sin API de LLM.
+- El chat es **simulación local** (keywords + inventario JSON), sin API de LLM. Actualmente está oculto en la web.
 - WhatsApp del sitio es un enlace demo (`wa.me`), sin API Business.
 - Fotos convertidas a WebP en `public/images/cars/` (HEIC/JPG de origen).
+
+## Administración de contenido
+
+El cliente puede editar autos, fotos y textos desde **Pages CMS**. La configuración está en `.pages.yml` y las instrucciones en [`docs/admin.md`](docs/admin.md).

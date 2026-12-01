@@ -1,5 +1,6 @@
 ---
 import { formatKm, withBase } from '../scripts/utils';
+import { carImageUrl } from '../scripts/images';
 
 interface Props {
   slug: string;
@@ -18,7 +19,7 @@ const base = import.meta.env.BASE_URL;
 <a class="stock-card glass" href={withBase(`/auto/${slug}/`, base)} data-tilt>
   <div class="stock-card__media">
     <img
-      src={withBase(`/images/cars/${image}`, base)}
+      src={carImageUrl(image, base)}
       alt={`${marca} ${modelo} ${anio}`}
       loading="lazy"
       width="640"

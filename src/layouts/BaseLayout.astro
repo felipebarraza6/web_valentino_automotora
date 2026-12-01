@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { withBase } from '../scripts/utils';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import content from '../data/content.json';
 
 interface Props {
   title?: string;
@@ -9,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'Valentino Dolusan Automotriz',
-  description = 'Compra y venta de autos usados en Chile. Flota seleccionada y asesoría personalizada.',
+  title = content.seo.homeTitle,
+  description = content.seo.homeDescription,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const homePath = withBase('/', base).replace(/\/$/, '') || '/';
@@ -51,7 +52,6 @@ const homePath = withBase('/', base).replace(/\/$/, '') || '/';
           <a href={withBase('/vender/', base)}>Vender</a>
           <a href={withBase('/credito/', base)}>Crédito</a>
           <a href="#por-que" data-nav-section="por-que">Por qué</a>
-          <a href="#asistente" data-nav-section="asistente">Valentino</a>
           <a href="#contacto" data-nav-section="contacto">Contacto</a>
         </nav>
       </div>
@@ -62,7 +62,6 @@ const homePath = withBase('/', base).replace(/\/$/, '') || '/';
     </main>
 
     <slot name="footer" />
-    <slot name="chat" />
     <WhatsAppFab />
 
     <script define:vars={{ homePath, base }}>

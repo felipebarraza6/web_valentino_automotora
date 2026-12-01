@@ -2,8 +2,10 @@
 import ReviewHint from './ReviewHint.astro';
 import { COMUNAS_RM } from '../data/comunas';
 import { withBase } from '../scripts/utils';
+import content from '../data/content.json';
 
 const base = import.meta.env.BASE_URL;
+const { sell } = content;
 const homeHref = withBase('/', base);
 const currentYear = new Date().getFullYear();
 ---
@@ -12,10 +14,10 @@ const currentYear = new Date().getFullYear();
   <div class="sell__glow" aria-hidden="true"></div>
   <div class="container sell__layout">
     <div class="sell__copy reveal">
-      <p class="section-kicker">Vende tu auto</p>
+      <p class="section-kicker">{sell.kicker}</p>
       <div class="section-heading">
         <h1 id="vender-title" class="sell__title">
-          Cotiza tu usado y recibe una propuesta clara
+          {sell.title}
         </h1>
         <ReviewHint
           id="vender-demo"
@@ -25,22 +27,19 @@ const currentYear = new Date().getFullYear();
         />
       </div>
       <p class="sell__lead">
-        Cuéntanos quién eres y qué auto quieres vender. En la versión final un asesor te contacta
-        con una evaluación orientativa; aquí el envío es solo demostrativo.
+        {sell.lead}
       </p>
       <ul class="sell__points">
-        <li>Sin compromiso: solo dejas tus datos y los del vehículo.</li>
-        <li>Respuesta simulada al instante en esta demo.</li>
-        <li>Trato directo con Valentino Dolusan en Santiago.</li>
+        {sell.points.map((point) => <li>{point}</li>)}
       </ul>
     </div>
 
     <div class="sell__panel glass reveal" data-sell-panel>
       <form class="sell-form" data-sell-form novalidate>
-        <p class="sell-form__eyebrow">Solicitud de venta</p>
-        <p class="sell-form__intro">Completa tus datos y los de tu auto. Todos los campos son obligatorios.</p>
+        <p class="sell-form__eyebrow">{sell.formEyebrow}</p>
+        <p class="sell-form__intro">{sell.formIntro}</p>
 
-        <p class="sell-form__group-title">Tus datos</p>
+        <p class="sell-form__group-title">{sell.peopleTitle}</p>
         <div class="sell-form__grid">
           <div class="sell-field" data-field>
             <label for="vender-nombre">Nombre completo</label>
@@ -126,7 +125,7 @@ const currentYear = new Date().getFullYear();
           </div>
         </div>
 
-        <p class="sell-form__group-title">Datos del vehículo</p>
+        <p class="sell-form__group-title">{sell.vehicleTitle}</p>
         <div class="sell-form__grid">
           <div class="sell-field" data-field>
             <label for="vender-marca">Marca</label>
@@ -172,10 +171,10 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <button class="btn btn-primary sell-form__submit" type="submit" data-sell-submit>
-          Enviar solicitud de venta
+          {sell.submit}
         </button>
         <p class="sell-form__note">
-          Al enviar aceptas que un asesor de Valentino Dolusan pueda contactarte. Sin backend real en esta revisión.
+          {sell.note}
         </p>
       </form>
 
@@ -187,13 +186,12 @@ const currentYear = new Date().getFullYear();
         role="status"
         aria-live="polite"
       >
-        <p class="sell-success__kicker">Solicitud recibida</p>
-        <h2 class="sell-success__title">Gracias. Revisamos tu auto y te contactamos</h2>
+        <p class="sell-success__kicker">{sell.success.kicker}</p>
+        <h2 class="sell-success__title">{sell.success.title}</h2>
         <p class="sell-success__text">
-          Registramos tu solicitud de venta de demostración. En la versión final, un ejecutivo
-          confirmaría la evaluación y los siguientes pasos.
+          {sell.success.text}
         </p>
-        <a class="btn btn-ghost" href={homeHref}>Volver al inicio</a>
+        <a class="btn btn-ghost" href={homeHref}>{sell.success.back}</a>
       </div>
     </div>
   </div>

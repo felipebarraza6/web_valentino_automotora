@@ -2,16 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CreditSection from '../components/CreditSection.astro';
 import Footer from '../components/Footer.astro';
-import ChatWidget from '../components/ChatWidget.astro';
+import content from '../data/content.json';
+
+const { seo } = content;
 ---
 
 <BaseLayout
-  title="Crédito automotriz | Valentino Dolusan"
-  description="Simula tu preaprobación de crédito automotriz en Valentino Dolusan. Respuesta demostrativa en minutos."
+  title={seo.creditTitle}
+  description={seo.creditDescription}
 >
   <CreditSection />
   <Footer slot="footer" />
-  <ChatWidget slot="chat" />
 </BaseLayout>
 
 <style is:global>

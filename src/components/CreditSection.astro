@@ -2,8 +2,10 @@
 import ReviewHint from './ReviewHint.astro';
 import { COMUNAS_RM } from '../data/comunas';
 import { withBase } from '../scripts/utils';
+import content from '../data/content.json';
 
 const base = import.meta.env.BASE_URL;
+const { credit } = content;
 const flotaHref = withBase('/#flota', base);
 ---
 
@@ -11,10 +13,10 @@ const flotaHref = withBase('/#flota', base);
   <div class="credit__glow" aria-hidden="true"></div>
   <div class="container credit__layout">
     <div class="credit__copy reveal">
-      <p class="section-kicker">Financiamiento</p>
+      <p class="section-kicker">{credit.kicker}</p>
       <div class="section-heading">
         <h1 id="credito-title" class="section-title credit__title">
-          Te aprobamos tu crédito automotriz en 5 minutos
+          {credit.title}
         </h1>
         <ReviewHint
           id="credito-demo"
@@ -24,39 +26,28 @@ const flotaHref = withBase('/#flota', base);
         />
       </div>
       <p class="section-lead">
-        Completa tus datos y simulamos una preaprobación de crédito para la unidad que te interesa.
-        En producción, un ejecutivo te contactaría con las condiciones; aquí el flujo es solo demostrativo.
+        {credit.lead}
       </p>
 
       <ol class="credit__steps">
-        <li>
-          <span class="credit__step-n">01</span>
-          <div>
-            <strong>Ingresas tus datos</strong>
-            <p>Nombre, RUT, correo y domicilio para identificar la solicitud.</p>
-          </div>
-        </li>
-        <li>
-          <span class="credit__step-n">02</span>
-          <div>
-            <strong>Revisamos la solicitud</strong>
-            <p>En esta demo la evaluación es instantánea y no consulta burós reales.</p>
-          </div>
-        </li>
-        <li>
-          <span class="credit__step-n">03</span>
-          <div>
-            <strong>Te contactamos</strong>
-            <p>Un asesor te orienta sobre montos, cuotas y unidades disponibles.</p>
-          </div>
-        </li>
+        {
+          credit.steps.map((step, index) => (
+            <li>
+              <span class="credit__step-n">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
       </ol>
     </div>
 
     <div class="credit__panel glass reveal" data-credit-panel>
       <form class="credit-form" data-credit-form novalidate>
-        <p class="credit-form__eyebrow">Preaprobación</p>
-        <p class="credit-form__intro">Todos los campos son obligatorios. Respuesta simulada en segundos.</p>
+        <p class="credit-form__eyebrow">{credit.formEyebrow}</p>
+        <p class="credit-form__intro">{credit.formIntro}</p>
 
         <div class="credit-form__grid">
           <div class="credit-field" data-field>
@@ -130,10 +121,10 @@ const flotaHref = withBase('/#flota', base);
         </div>
 
         <button class="btn btn-primary credit-form__submit" type="submit" data-credit-submit>
-          Simular preaprobación
+          {credit.submit}
         </button>
         <p class="credit-form__note">
-          Al enviar aceptas que un asesor de Valentino Dolusan pueda contactarte. Sin backend real en esta revisión.
+          {credit.note}
         </p>
       </form>
 
@@ -145,13 +136,12 @@ const flotaHref = withBase('/#flota', base);
         role="status"
         aria-live="polite"
       >
-        <p class="credit-success__kicker">Solicitud recibida</p>
-        <h2 class="credit-success__title">Gracias. Te contactamos a la brevedad</h2>
+        <p class="credit-success__kicker">{credit.success.kicker}</p>
+        <h2 class="credit-success__title">{credit.success.title}</h2>
         <p class="credit-success__text">
-          Registramos tu preaprobación de demostración. En la versión final, un ejecutivo confirmaría
-          condiciones y siguientes pasos por correo o teléfono.
+          {credit.success.text}
         </p>
-        <a class="btn btn-ghost" href={flotaHref}>Volver al stock disponible</a>
+        <a class="btn btn-ghost" href={flotaHref}>{credit.success.back}</a>
       </div>
     </div>
   </div>

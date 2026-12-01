@@ -1,0 +1,431 @@
+media:
+  - name: cars
+    label: Fotos de autos
+    input: public/images/cars
+    output: /images/cars
+  - name: brand
+    label: Logo y marca
+    input: public/images/brand
+    output: /images/brand
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: inventory
+    label: Autos y empresa
+    type: file
+    path: src/data/inventory.json
+    fields:
+      - name: company
+        label: Datos de la empresa
+        type: object
+        fields:
+          - name: name
+            label: Nombre
+            type: string
+            required: true
+          - name: tagline
+            label: Bajada
+            type: string
+          - name: address
+            label: Dirección
+            type: string
+          - name: phone
+            label: Teléfono
+            type: string
+          - name: whatsapp
+            label: WhatsApp
+            type: string
+            description: Formato internacional, por ejemplo +56987654321
+          - name: email
+            label: Correo electrónico
+            type: string
+          - name: hours
+            label: Horarios
+            type: string
+          - name: financing
+            label: Texto de financiamiento
+            type: text
+          - name: warranty
+            label: Texto de garantía
+            type: text
+
+      - name: cars
+        label: Autos
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Identificador de URL
+            type: string
+            required: true
+            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            description: Solo minúsculas, números y guiones. Si lo cambias, cambia la URL del auto.
+          - name: marca
+            label: Marca
+            type: string
+            required: true
+          - name: modelo
+            label: Modelo
+            type: string
+            required: true
+          - name: anio
+            label: Año
+            type: number
+            required: true
+          - name: km
+            label: Kilometraje
+            type: number
+            required: true
+          - name: precio
+            label: Precio
+            type: number
+          - name: transmision
+            label: Transmisión
+            type: select
+            options:
+              values:
+                - Automática
+                - Manual
+          - name: combustible
+            label: Combustible
+            type: select
+            options:
+              values:
+                - Bencina
+                - Diésel
+                - Híbrido
+                - Eléctrico
+          - name: color
+            label: Color
+            type: string
+          - name: destacado
+            label: Destacado
+            type: boolean
+          - name: descripcion
+            label: Descripción
+            type: text
+          - name: images
+            label: Fotos
+            type: image
+            required: true
+            options:
+              media: cars
+              multiple: true
+              unique: true
+
+  - name: siteContent
+    label: Textos del sitio
+    type: file
+    path: src/data/content.json
+    fields:
+      - name: seo
+        label: SEO y metadatos
+        type: object
+        fields:
+          - name: homeTitle
+            label: Título del inicio
+            type: string
+          - name: homeDescription
+            label: Descripción del inicio
+            type: text
+          - name: sellTitle
+            label: Título de la página Compramos tu auto
+            type: string
+          - name: sellDescription
+            label: Descripción de la página Compramos tu auto
+            type: text
+          - name: creditTitle
+            label: Título de la página Crédito
+            type: string
+          - name: creditDescription
+            label: Descripción de la página Crédito
+            type: text
+
+      - name: hero
+        label: Portada
+        type: object
+        fields:
+          - name: wordmark
+            label: Nombre sobre el título
+            type: string
+          - name: headline
+            label: Título principal
+            type: string
+          - name: support
+            label: Texto de apoyo
+            type: text
+          - name: primaryCta
+            label: Botón stock
+            type: string
+          - name: creditCta
+            label: Botón crédito
+            type: string
+          - name: sellCta
+            label: Botón compramos tu auto
+            type: string
+
+      - name: home
+        label: Inicio
+        type: object
+        fields:
+          - name: stock
+            label: Sección stock
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: lead
+                label: Bajada
+                type: text
+              - name: galleryTitle
+                label: Título de la galería
+                type: string
+
+          - name: actions
+            label: Sección siguiente paso
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: lead
+                label: Bajada
+                type: text
+              - name: sellCard
+                label: Tarjeta compramos tu auto
+                type: object
+                fields:
+                  - name: kicker
+                    label: Antetítulo
+                    type: string
+                  - name: title
+                    label: Título
+                    type: string
+                  - name: text
+                    label: Texto
+                    type: text
+                  - name: cta
+                    label: Botón
+                    type: string
+              - name: creditCard
+                label: Tarjeta crédito
+                type: object
+                fields:
+                  - name: kicker
+                    label: Antetítulo
+                    type: string
+                  - name: title
+                    label: Título
+                    type: string
+                  - name: text
+                    label: Texto
+                    type: text
+                  - name: cta
+                    label: Botón
+                    type: string
+
+          - name: why
+            label: Sección confianza
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: lead
+                label: Bajada
+                type: text
+              - name: items
+                label: Razones
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Título
+                    type: string
+                  - name: text
+                    label: Texto
+                    type: text
+
+          - name: contact
+            label: Sección contacto
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: lead
+                label: Bajada
+                type: text
+              - name: dataTitle
+                label: Título de datos
+                type: string
+              - name: addressLabel
+                label: Etiqueta dirección
+                type: string
+              - name: phoneLabel
+                label: Etiqueta teléfono
+                type: string
+              - name: hoursLabel
+                label: Etiqueta horarios
+                type: string
+              - name: emailLabel
+                label: Etiqueta correo
+                type: string
+              - name: whatsappTitle
+                label: Título WhatsApp
+                type: string
+              - name: whatsappNote
+                label: Nota WhatsApp
+                type: text
+              - name: whatsappCta
+                label: Botón WhatsApp
+                type: string
+              - name: whatsappMessage
+                label: Mensaje precargado de WhatsApp
+                type: text
+
+      - name: carDetail
+        label: Ficha de auto
+        type: object
+        fields:
+          - name: back
+            label: Volver al stock
+            type: string
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: galleryTitle
+            label: Título de galería
+            type: string
+          - name: contactCta
+            label: Botón contacto
+            type: string
+
+      - name: sell
+        label: Página Compramos tu auto
+        type: object
+        fields:
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: lead
+            label: Bajada
+            type: text
+          - name: points
+            label: Puntos destacados
+            type: string
+            list: true
+          - name: formEyebrow
+            label: Antetítulo del formulario
+            type: string
+          - name: formIntro
+            label: Introducción del formulario
+            type: text
+          - name: peopleTitle
+            label: Título grupo tus datos
+            type: string
+          - name: vehicleTitle
+            label: Título grupo datos del vehículo
+            type: string
+          - name: submit
+            label: Botón enviar
+            type: string
+          - name: note
+            label: Nota bajo el botón
+            type: text
+          - name: success
+            label: Mensaje de éxito
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: text
+                label: Texto
+                type: text
+              - name: back
+                label: Botón volver
+                type: string
+
+      - name: credit
+        label: Página Crédito
+        type: object
+        fields:
+          - name: kicker
+            label: Antetítulo
+            type: string
+          - name: title
+            label: Título
+            type: string
+          - name: lead
+            label: Bajada
+            type: text
+          - name: steps
+            label: Pasos
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Título
+                type: string
+              - name: text
+                label: Texto
+                type: text
+          - name: formEyebrow
+            label: Antetítulo del formulario
+            type: string
+          - name: formIntro
+            label: Introducción del formulario
+            type: text
+          - name: submit
+            label: Botón enviar
+            type: string
+          - name: note
+            label: Nota bajo el botón
+            type: text
+          - name: success
+            label: Mensaje de éxito
+            type: object
+            fields:
+              - name: kicker
+                label: Antetítulo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: text
+                label: Texto
+                type: text
+              - name: back
+                label: Botón volver
+                type: string
+
+      - name: footer
+        label: Pie de página
+        type: object
+        fields:
+          - name: demoLabel
+            label: Texto junto al copyright
+            type: string

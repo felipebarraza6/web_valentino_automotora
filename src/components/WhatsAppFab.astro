@@ -1,9 +1,10 @@
 ---
 import inventory from '../data/inventory.json';
+import content from '../data/content.json';
 
 const { company } = inventory;
 const number = company.whatsapp.replace(/\D/g, '');
-const message = encodeURIComponent('Hola, vi el sitio de Valentino Dolusan y me interesa consultar por un auto.');
+const message = encodeURIComponent(content.home.contact.whatsappMessage);
 const href = `https://wa.me/${number}?text=${message}`;
 ---
 

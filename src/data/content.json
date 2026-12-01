@@ -1,0 +1,136 @@
+{
+  "seo": {
+    "homeTitle": "Valentino Dolusan Automotriz | Autos usados",
+    "homeDescription": "Compra y venta de autos usados en Chile. Flota seleccionada y asesoría personalizada.",
+    "sellTitle": "Compramos tu auto | Valentino Dolusan",
+    "sellDescription": "Cotiza tu auto usado con Valentino Dolusan. Solicitud demostrativa con respuesta simulada.",
+    "creditTitle": "Crédito automotriz | Valentino Dolusan",
+    "creditDescription": "Simula tu preaprobación de crédito automotriz en Valentino Dolusan. Respuesta demostrativa en minutos."
+  },
+  "hero": {
+    "wordmark": "Valentino Dolusan",
+    "headline": "Automotriz con flota real",
+    "support": "Autos usados seleccionados en Santiago. Fotos reales de cada unidad, trato directo y respuesta clara.",
+    "primaryCta": "Ver stock disponible",
+    "creditCta": "Obtén tu crédito en 5 minutos",
+    "sellCta": "Compramos tu auto"
+  },
+  "home": {
+    "stock": {
+      "kicker": "Unidades disponibles",
+      "title": "Stock disponible",
+      "lead": "Fotos reales de las unidades. Revisa las fichas sin precios publicados en el sitio.",
+      "galleryTitle": "Galería completa"
+    },
+    "actions": {
+      "kicker": "Siguiente paso",
+      "title": "Vende o financia",
+      "lead": "Formularios en páginas dedicadas: más claros y sin alargar el inicio.",
+      "sellCard": {
+        "kicker": "Compramos tu auto",
+        "title": "Compramos tu auto",
+        "text": "Cotiza tu usado con marca, modelo, año y kilometraje. Recibe una propuesta clara.",
+        "cta": "Cotizar mi auto"
+      },
+      "creditCard": {
+        "kicker": "Financiamiento",
+        "title": "Obtén tu crédito en 5 minutos",
+        "text": "Simula tu preaprobación automotriz con tus datos. Flujo demostrativo, sin banco real.",
+        "cta": "Ir a crédito"
+      }
+    },
+    "why": {
+      "kicker": "Confianza",
+      "title": "Por qué Valentino",
+      "lead": "Tres razones concretas para visitarnos con tranquilidad.",
+      "items": [
+        {
+          "title": "Selección clara",
+          "text": "Publicamos lo esencial de cada unidad: año, kilometraje, transmisión y fotos reales, sin vueltas."
+        },
+        {
+          "title": "Trato directo",
+          "text": "Conversas con personas de la automotora, sin intermediarios opacos."
+        },
+        {
+          "title": "Respaldo local",
+          "text": "Estamos en Santiago, con horarios definidos y opciones de financiamiento y garantía según cada vehículo."
+        }
+      ]
+    },
+    "contact": {
+      "kicker": "Conversemos",
+      "title": "Contacto",
+      "lead": "Datos de contacto para coordinar una visita.",
+      "dataTitle": "Datos",
+      "addressLabel": "Dirección",
+      "phoneLabel": "Teléfono",
+      "hoursLabel": "Horarios",
+      "emailLabel": "Correo",
+      "whatsappTitle": "WhatsApp",
+      "whatsappNote": "Botón de demostración (no conecta a una API real).",
+      "whatsappCta": "Escribir por WhatsApp",
+      "whatsappMessage": "Hola, vi el sitio de Valentino Dolusan y me interesa consultar por un auto."
+    }
+  },
+  "carDetail": {
+    "back": "Volver al stock disponible",
+    "kicker": "Ficha demo",
+    "galleryTitle": "Galería",
+    "contactCta": "Contacto"
+  },
+  "sell": {
+    "kicker": "Compramos tu auto",
+    "title": "Compramos tu auto",
+    "lead": "Cuéntanos quién eres y qué auto quieres vender. En la versión final un asesor te contacta con una evaluación orientativa; aquí el envío es solo demostrativo.",
+    "points": [
+      "Sin compromiso: solo dejas tus datos y los del vehículo.",
+      "Respuesta simulada al instante en esta demo.",
+      "Trato directo con Valentino Dolusan en Santiago."
+    ],
+    "formEyebrow": "Solicitud de venta",
+    "formIntro": "Completa tus datos y los de tu auto. Todos los campos son obligatorios.",
+    "peopleTitle": "Tus datos",
+    "vehicleTitle": "Datos del vehículo",
+    "submit": "Enviar solicitud de venta",
+    "note": "Al enviar aceptas que un asesor de Valentino Dolusan pueda contactarte. Sin backend real en esta revisión.",
+    "success": {
+      "kicker": "Solicitud recibida",
+      "title": "Gracias. Revisamos tu auto y te contactamos",
+      "text": "Registramos tu solicitud de venta de demostración. En la versión final, un ejecutivo confirmaría la evaluación y los siguientes pasos.",
+      "back": "Volver al inicio"
+    }
+  },
+  "credit": {
+    "kicker": "Financiamiento",
+    "title": "Te aprobamos tu crédito automotriz en 5 minutos",
+    "lead": "Completa tus datos y simulamos una preaprobación de crédito para la unidad que te interesa. En producción, un ejecutivo te contactaría con las condiciones; aquí el flujo es solo demostrativo.",
+    "steps": [
+      {
+        "title": "Ingresas tus datos",
+        "text": "Nombre, RUT, correo y domicilio para identificar la solicitud."
+      },
+      {
+        "title": "Revisamos la solicitud",
+        "text": "En esta demo la evaluación es instantánea y no consulta burós reales."
+      },
+      {
+        "title": "Te contactamos",
+        "text": "Un asesor te orienta sobre montos, cuotas y unidades disponibles."
+      }
+    ],
+    "formEyebrow": "Preaprobación",
+    "formIntro": "Todos los campos son obligatorios. Respuesta simulada en segundos.",
+    "submit": "Simular preaprobación",
+    "note": "Al enviar aceptas que un asesor de Valentino Dolusan pueda contactarte. Sin backend real en esta revisión.",
+    "success": {
+      "kicker": "Solicitud recibida",
+      "title": "Gracias. Te contactamos a la brevedad",
+      "text": "Registramos tu preaprobación de demostración. En la versión final, un ejecutivo confirmaría condiciones y siguientes pasos por correo o teléfono.",
+      "back": "Volver al stock disponible"
+    }
+  },
+  "footer": {
+    "demoLabel": "Prototipo demo"
+  }
+}

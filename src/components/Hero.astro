@@ -2,8 +2,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { withBase } from '../scripts/utils';
+import content from '../data/content.json';
 
 const base = import.meta.env.BASE_URL;
+const { hero } = content;
 const creditoHref = withBase('/credito/', base);
 const venderHref = withBase('/vender/', base);
 const carsDir = path.join(process.cwd(), 'public/images/cars');
@@ -52,15 +54,15 @@ const strips = Array.from({ length: stripCount }, (_, i) =>
   </div>
 
   <div class="hero__content container">
-    <p class="hero__wordmark">Valentino Dolusan</p>
-    <h1 class="hero__headline">Automotriz con flota real</h1>
+    <p class="hero__wordmark">{hero.wordmark}</p>
+    <h1 class="hero__headline">{hero.headline}</h1>
     <p class="hero__support">
-      Autos usados seleccionados en Santiago. Fotos reales de cada unidad, trato directo y respuesta clara.
+      {hero.support}
     </p>
     <div class="cta-group hero__cta">
-      <a class="btn btn-primary" href="#flota">Ver stock disponible</a>
-      <a class="btn btn-primary hero__cta-action" href={creditoHref}>Obtén tu crédito en 5 minutos</a>
-      <a class="btn btn-ghost hero__cta-action" href={venderHref}>Deja tu vehículo a consignación</a>
+      <a class="btn btn-primary" href="#flota">{hero.primaryCta}</a>
+      <a class="btn btn-primary hero__cta-action" href={creditoHref}>{hero.creditCta}</a>
+      <a class="btn btn-ghost hero__cta-action" href={venderHref}>{hero.sellCta}</a>
     </div>
   </div>
 </section>

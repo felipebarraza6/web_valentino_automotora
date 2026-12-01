@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
-import ChatWidget from '../../components/ChatWidget.astro';
 import inventory from '../../data/inventory.json';
+import content from '../../data/content.json';
 import { formatKm, withBase } from '../../scripts/utils';
+import { carImageUrl } from '../../scripts/images';
 
 export function getStaticPaths() {
   return inventory.cars.map((car) => ({
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { car } = Astro.props;
+const { carDetail } = content;
 const base = import.meta.env.BASE_URL;
 const title = `${car.marca} ${car.modelo} ${car.anio} | Valentino Dolusan`;
 ---
@@ -21,7 +23,7 @@ const title = `${car.marca} ${car.modelo} ${car.anio} | Valentino Dolusan`;
   <article class="detail">
     <div class="detail__hero">
       <img
-        src={withBase(`/images/cars/${car.images[0]}`, base)}
+        src={carImageUrl(car.images[0], base)}
         alt={`${car.marca} ${car.modelo}`}
         width="1200"
         height="800"
@@ -31,26 +33,25 @@ const title = `${car.marca} ${car.modelo} ${car.anio} | Valentino Dolusan`;
     </div>
 
     <div class="container detail__content">
-      <a class="detail__back" href={withBase('/#flota', base)}>← Volver al stock disponible</a>
-      <p class="section-kicker">Ficha demo</p>
+      <a class="detail__back" href={withBase('/#flota', base)}>← {carDetail.back}</a>
+      <p class="section-kicker">{carDetail.kicker}</p>
       <h1 class="detail__title">{car.marca} {car.modelo}</h1>
       <p class="detail__sub">{car.anio} · {formatKm(car.km)} · {car.transmision} · {car.combustible} · {car.color}</p>
       <p class="detail__desc">{car.descripcion}</p>
 
       <div class="cta-group" style="margin-top: 1.5rem;">
-        <button class="btn btn-primary" type="button" data-open-chat>Hablar con Valentino</button>
-        <a class="btn btn-ghost" href={withBase('/#contacto', base)}>Contacto</a>
+        <a class="btn btn-primary" href={withBase('/#contacto', base)}>{carDetail.contactCta}</a>
       </div>
 
       {
         car.images.length > 1 && (
           <div class="detail__gallery">
-            <h2>Galería</h2>
+            <h2>{carDetail.galleryTitle}</h2>
             <div class="detail__thumbs">
               {car.images.map((img, i) => (
                 <figure class="glass">
                   <img
-                    src={withBase(`/images/cars/${img}`, base)}
+                    src={carImageUrl(img, base)}
                     alt={`${car.marca} ${car.modelo} — foto ${i + 1}`}
                     loading="lazy"
                     width="640"
@@ -66,7 +67,6 @@ const title = `${car.marca} ${car.modelo} ${car.anio} | Valentino Dolusan`;
   </article>
 
   <Footer slot="footer" />
-  <ChatWidget slot="chat" />
 </BaseLayout>
 
 <style>

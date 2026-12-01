@@ -1,7 +1,9 @@
 ---
 import inventory from '../data/inventory.json';
+import content from '../data/content.json';
 import { withBase } from '../scripts/utils';
 const base = import.meta.env.BASE_URL;
+const { footer } = content;
 const year = new Date().getFullYear();
 ---
 
@@ -14,7 +16,7 @@ const year = new Date().getFullYear();
         <p class="muted">{inventory.company.tagline}</p>
       </div>
     </div>
-    <p class="muted site-footer__copy">© {year} Valentino Dolusan Automotriz · Prototipo demo</p>
+    <p class="muted site-footer__copy">© {year} {inventory.company.name} · {footer.demoLabel}</p>
   </div>
 </footer>
 
