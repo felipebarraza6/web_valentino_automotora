@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../scripts/utils';
+import content from '../data/content.json';
+
+const { seo } = content;
+const base = import.meta.env.BASE_URL;
+const homeHref = withBase('/', base);
+---
+
+<BaseLayout
+  title="Página no encontrada — Valentino Dolusan"
+  description={seo.homeDescription}
+>
+  <section id="no-encontrada" class="section not-found" data-speed-enter aria-labelledby="not-found-title">
+    <div class="container not-found__inner">
+      <p class="section-kicker reveal">Error 404</p>
+      <div class="section-heading reveal">
+        <h1 id="not-found-title" class="section-title">Página no encontrada</h1>
+      </div>
+      <p class="section-lead reveal">
+        La página que buscas no existe o fue movida. Puedes volver al inicio para
+        seguir navegando.
+      </p>
+      <a class="btn btn-ghost not-found__link reveal" href={homeHref}>Volver al inicio</a>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--nav-h));
+    padding-top: var(--nav-h);
+  }
+
+  .not-found__inner {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+
+  .not-found__link {
+    margin-top: 0.75rem;
+  }
+</style>
